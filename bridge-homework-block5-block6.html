@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Homework · Before Class 6</title>
+<style>
+  :root{
+    --green:#2D4A3E; --cream:#F5EFE4; --paper:#FBF8F1; --terra:#C4622D;
+    --terraLite:#E8915A; --ink:#23382F; --muted:#7C8C82; --line:#D8CFBE; --good:#3E7C59;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{min-height:100vh;background:var(--green);color:var(--cream);font-family:Calibri,"Segoe UI",system-ui,sans-serif;padding:28px 16px 48px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:var(--terraLite);display:flex;justify-content:space-between;align-items:baseline;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;}
+  .lede{font-size:15px;color:#C9D6CD;margin:0 0 26px;max-width:54ch;}
+  .card{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 20px 22px;margin:0 0 18px;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+  .tasknum{font-family:Georgia,serif;font-size:13px;font-weight:700;color:#fff;background:var(--terra);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;}
+  .thead{display:flex;gap:12px;align-items:center;margin-bottom:4px;}
+  .ttitle{font-family:Georgia,serif;font-size:19px;color:var(--ink);}
+  .time{font-size:12px;color:var(--muted);margin-left:auto;font-weight:600;}
+  .tsub{font-size:13px;color:var(--muted);margin:2px 0 14px 38px;}
+  .btn{font-family:Calibri,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--terra);border:none;border-radius:9px;padding:11px 20px;margin-top:16px;cursor:pointer;}
+  .btn:hover{background:#AE5526;} .btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .scoreline{margin-top:12px;font-size:14px;color:var(--ink);font-weight:600;display:none;}
+  .warn{font-size:12.5px;color:var(--terra);margin:2px 0 12px 38px;display:none;}
+  .emoji{line-height:1;}
+  .play{font-family:Calibri,sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+  .play:hover{background:#24382e;} .play:disabled{opacity:.55;}
+  .spk{font-family:Calibri,sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:7px;padding:5px 10px;cursor:pointer;flex:0 0 auto;}
+  .spk:hover{background:#24382e;} .spk:disabled{opacity:.5;}
+
+  /* task 1 sorting */
+  .sortcols{display:flex;gap:12px;margin-bottom:12px;}
+  .bucket{flex:1;min-height:120px;background:#F3EEE3;border:1.5px dashed var(--line);border-radius:12px;padding:8px;}
+  .bhead{font-family:Georgia,serif;font-size:15px;color:var(--ink);text-align:center;margin-bottom:8px;}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;}
+  .pchip{display:inline-flex;align-items:center;gap:6px;font-family:Calibri,sans-serif;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px 12px;cursor:pointer;}
+  .bucket .pchip{background:var(--cream);}
+  .pchip .emoji{font-size:20px;}
+  .pchip.sel{border-color:var(--terra);box-shadow:0 0 0 2px rgba(196,98,45,.22);}
+  .pchip.ok{border-color:var(--good);background:#EDF6F0;} .pchip.no{border-color:var(--terra);background:#FBEDE4;}
+  .poollabel{font-size:12px;color:var(--muted);margin:0 0 5px;}
+
+  /* task 2 map */
+  .maprow{padding:10px 0;border-top:1px solid var(--line);} .maprow:first-of-type{border-top:none;}
+  .dirtext{font-family:Georgia,serif;font-size:15px;color:var(--ink);margin:0 10px 0 0;}
+  .maphead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .map{position:relative;height:184px;background:#E7EEE7;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .road-h{position:absolute;left:0;right:0;top:52px;height:30px;background:#CFC7B6;}
+  .road-v{position:absolute;top:52px;bottom:0;left:50%;transform:translateX(-50%);width:30px;background:#CFC7B6;}
+  .mbuild{position:absolute;top:4px;width:82px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;cursor:pointer;}
+  .mbuild .emoji{font-size:26px;display:block;}
+  .mbuild .mname{font-family:Calibri,sans-serif;font-size:11.5px;font-weight:700;color:var(--ink);}
+  .mbuild.left{left:6px;} .mbuild.right{right:6px;} .mbuild.ahead{left:50%;transform:translateX(-50%);}
+  .mbuild.sel{border-color:var(--terra);box-shadow:0 0 0 2px rgba(196,98,45,.28);}
+  .mbuild.ok{border-color:var(--good);background:#EDF6F0;} .mbuild.no{border-color:var(--terra);background:#FBEDE4;}
+  .mstart{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);text-align:center;font-family:Calibri,sans-serif;font-size:10.5px;font-weight:700;color:var(--muted);}
+  .mstart .emoji{font-size:22px;display:block;}
+
+  /* task 3 chips */
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px 38px;}
+  .chip{font-family:Calibri,sans-serif;font-size:15px;font-weight:700;color:var(--terra);background:#fff;border:1.5px solid var(--terra);border-radius:20px;padding:7px 15px;cursor:pointer;}
+  .chip.sel{background:var(--terra);color:#fff;} .chip.used{opacity:.28;pointer-events:none;}
+  .qline{font-family:Georgia,serif;font-size:16.5px;color:var(--ink);padding:9px 0;border-top:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+  .qline:first-of-type{border-top:none;}
+  .blank{display:inline-flex;align-items:center;justify-content:center;min-width:74px;height:32px;border-bottom:2px dashed var(--terra);color:var(--terra);font-family:Calibri,sans-serif;font-weight:700;font-size:15px;cursor:pointer;padding:0 6px;}
+  .blank.filled{border-bottom:2px solid var(--good);}
+  .blank.ok{color:var(--good);} .blank.no{color:var(--terra);}
+
+  /* task 4 ordering */
+  .oline{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:9px;}
+  .oline.ok{border-left-color:var(--good);background:#EDF6F0;} .oline.no{border-left-color:var(--terra);}
+  .owho{font-family:Calibri,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);min-width:52px;}
+  .otext{font-family:Georgia,serif;font-size:15px;color:var(--ink);flex:1;}
+  .arrows{display:flex;flex-direction:column;gap:3px;}
+  .arrow{font-family:Calibri,sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:6px;width:30px;height:20px;cursor:pointer;line-height:1;}
+  .arrow:hover{background:#24382e;} .arrow:disabled{opacity:.3;}
+
+  .foot{text-align:center;color:#9FB0A6;font-size:13px;margin-top:8px;}
+  .foot b{font-family:Georgia,serif;color:var(--cream);font-weight:400;}
+  @media (max-width:460px){ .tsub,.bank{margin-left:0;} .mbuild{width:70px;} .mbuild .mname{font-size:10.5px;} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow"><span>Homework · Before Class 6</span><span>Pre-A1</span></div>
+    <h1>Get ready for next class</h1>
+    <p class="lede">Four different mini-games to get ready for asking directions in the city. About ten minutes. Each one checks itself.</p>
+
+    <!-- 1 — sorting -->
+    <section class="card" id="sortCard">
+      <div class="thead"><span class="tasknum">1</span><span class="ttitle">Transport or landmark?</span><span class="time">2 min</span></div>
+      <p class="tsub">Tap a word, then tap the column it belongs to. Tap it again to move it back.</p>
+      <div class="sortcols">
+        <div class="bucket" data-area="transport"><div class="bhead">🚍 Transport</div></div>
+        <div class="bucket" data-area="landmark"><div class="bhead">🏛️ Landmark</div></div>
+      </div>
+      <p class="poollabel">Words to sort:</p>
+      <div class="pool" id="sortPool" data-area="pool"></div>
+      <button class="btn" id="sortBtn">Check</button>
+      <p class="scoreline" id="sortScore"></p>
+    </section>
+
+    <!-- 2 — follow the directions (map) -->
+    <section class="card" id="mapCard">
+      <div class="thead"><span class="tasknum">2</span><span class="ttitle">Follow the directions</span><span class="time">3 min</span></div>
+      <p class="tsub">Press play, listen to the directions, then tap the building where you arrive.</p>
+      <p class="warn" id="mapWarn">No voice in this browser — you can still read the directions. Try Chrome or Safari for sound.</p>
+      <div id="mapRows"></div>
+      <button class="btn" id="mapBtn">Check</button>
+      <p class="scoreline" id="mapScore"></p>
+    </section>
+
+    <!-- 3 — complete the command -->
+    <section class="card" id="cmdCard">
+      <div class="thead"><span class="tasknum">3</span><span class="ttitle">Complete the command</span><span class="time">2 min</span></div>
+      <p class="tsub">Tap a verb, then tap the gap. Tap a filled gap to take it back.</p>
+      <div class="bank" id="cmdBank"></div>
+      <div id="cmdLines"></div>
+      <button class="btn" id="cmdBtn">Check</button>
+      <p class="scoreline" id="cmdScore"></p>
+    </section>
+
+    <!-- 4 — dialogue ordering -->
+    <section class="card" id="dlgCard">
+      <div class="thead"><span class="tasknum">4</span><span class="ttitle">Asking for directions</span><span class="time">3 min</span></div>
+      <p class="tsub">The conversation is mixed up. Use the arrows to put it in order. Tap ▶ to hear a line.</p>
+      <div id="dlgLines"></div>
+      <button class="btn" id="dlgBtn">Check</button>
+      <p class="scoreline" id="dlgScore"></p>
+    </section>
+
+    <p class="foot">See you in class — <b>Fernanda</b></p>
+  </div>
+
+<script>
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+  var Speech=(function(){
+    var supported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+    var enVoice=null;
+    function pick(){ if(!supported)return; var vs=window.speechSynthesis.getVoices()||[]; enVoice=vs.filter(function(v){return /^en/i.test(v.lang);})[0]||vs[0]||null; }
+    if(supported){ pick(); if(window.speechSynthesis.onvoiceschanged!==undefined) window.speechSynthesis.onvoiceschanged=pick; }
+    return { supported:supported, say:function(t,r){ if(!supported)return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=r||0.88; if(enVoice)u.voice=enVoice; window.speechSynthesis.speak(u); } };
+  })();
+
+  /* ---------- TASK 1: sorting ---------- */
+  (function(){
+    var CHIPS=[
+      { w:"bus",     emoji:"🚌", cat:"transport" },
+      { w:"train",   emoji:"🚆", cat:"transport" },
+      { w:"taxi",    emoji:"🚕", cat:"transport" },
+      { w:"bike",    emoji:"🚲", cat:"transport" },
+      { w:"bridge",  emoji:"🌉", cat:"landmark" },
+      { w:"museum",  emoji:"🏛️", cat:"landmark" },
+      { w:"park",    emoji:"🌳", cat:"landmark" },
+      { w:"church",  emoji:"⛪", cat:"landmark" }
+    ];
+    var pool=document.getElementById("sortPool");
+    var buckets=document.querySelectorAll("#sortCard .bucket");
+    var scoreEl=document.getElementById("sortScore");
+    var selected=null, checked=false;
+
+    function resetCheck(){ if(checked){checked=false;scoreEl.style.display="none"; document.querySelectorAll("#sortCard .pchip").forEach(function(c){c.classList.remove("ok","no");}); } }
+
+    shuffle(CHIPS).forEach(function(item){
+      var c=document.createElement("button"); c.className="pchip"; c.type="button"; c.dataset.cat=item.cat; c.dataset.area="pool";
+      c.innerHTML='<span class="emoji" aria-hidden="true">'+item.emoji+'</span>'+item.w;
+      c.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        if(selected===c){ c.classList.remove("sel"); selected=null; return; }
+        if(selected) selected.classList.remove("sel");
+        selected=c; c.classList.add("sel"); resetCheck();
+      });
+      pool.appendChild(c);
+    });
+
+    function placeInto(area, el){
+      if(!selected) return;
+      selected.dataset.area=area; selected.classList.remove("sel");
+      el.appendChild(selected); selected=null; resetCheck();
+    }
+    buckets.forEach(function(b){ b.addEventListener("click", function(){ placeInto(b.dataset.area, b); }); });
+    pool.addEventListener("click", function(){ placeInto("pool", pool); });
+
+    document.getElementById("sortBtn").addEventListener("click", function(){
+      checked=true; var score=0,total=CHIPS.length;
+      document.querySelectorAll("#sortCard .pchip").forEach(function(c){
+        var ok=c.dataset.area===c.dataset.cat;
+        c.classList.remove("ok","no"); c.classList.add(ok?"ok":"no"); if(ok)score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+total+".";
+    });
+  })();
+
+  /* ---------- TASK 2: follow the directions (map) ---------- */
+  (function(){
+    if(!Speech.supported) document.getElementById("mapWarn").style.display="block";
+    var ROUNDS=[
+      { dir:"Go straight on. It's in front of you.", answer:"ahead",
+        b:{ left:{e:"🏛️",n:"museum"}, ahead:{e:"🏨",n:"hotel"}, right:{e:"🏦",n:"bank"} } },
+      { dir:"Turn left. It's on the corner.", answer:"left",
+        b:{ left:{e:"⛪",n:"church"}, ahead:{e:"🚉",n:"station"}, right:{e:"🏥",n:"hospital"} } },
+      { dir:"Turn right. It's on your right.", answer:"right",
+        b:{ left:{e:"🌳",n:"park"}, ahead:{e:"🌉",n:"bridge"}, right:{e:"🏢",n:"office"} } }
+    ];
+    var host=document.getElementById("mapRows"), scoreEl=document.getElementById("mapScore");
+    var checked=false;
+
+    ROUNDS.forEach(function(r){
+      var row=document.createElement("div"); row.className="maprow"; row.dataset.answer=r.answer;
+      var head=document.createElement("div"); head.className="maphead";
+      var play=document.createElement("button"); play.className="play"; play.type="button"; play.innerHTML='<span>▶</span> Play'; play.disabled=!Speech.supported;
+      play.addEventListener("click", function(){ Speech.say(r.dir); });
+      var dt=document.createElement("span"); dt.className="dirtext"; dt.textContent=r.dir;
+      head.appendChild(play); head.appendChild(dt);
+
+      var map=document.createElement("div"); map.className="map";
+      map.innerHTML='<div class="road-h"></div><div class="road-v"></div>'
+        +'<div class="mstart"><span class="emoji" aria-hidden="true">📍</span>Start</div>';
+      ["left","ahead","right"].forEach(function(pos){
+        var d=r.b[pos];
+        var b=document.createElement("button"); b.className="mbuild "+pos; b.type="button"; b.dataset.pos=pos;
+        b.innerHTML='<span class="emoji" aria-hidden="true">'+d.e+'</span><span class="mname">'+d.n+'</span>';
+        b.addEventListener("click", function(){
+          map.querySelectorAll(".mbuild").forEach(function(x){x.classList.remove("sel","ok","no");});
+          b.classList.add("sel"); row.dataset.val=pos;
+          if(checked){checked=false;scoreEl.style.display="none";}
+        });
+        map.appendChild(b);
+      });
+      row.appendChild(head); row.appendChild(map); host.appendChild(row);
+    });
+
+    document.getElementById("mapBtn").addEventListener("click", function(){
+      checked=true; var score=0,total=ROUNDS.length;
+      host.querySelectorAll(".maprow").forEach(function(row){
+        var chosen=row.dataset.val, ans=row.dataset.answer;
+        row.querySelectorAll(".mbuild").forEach(function(b){
+          b.classList.remove("sel","ok","no");
+          if(b.dataset.pos===ans)b.classList.add("ok");
+          else if(b.dataset.pos===chosen)b.classList.add("no");
+        });
+        if(chosen===ans)score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+total+".";
+    });
+  })();
+
+  /* ---------- TASK 3: complete the command ---------- */
+  (function(){
+    var LINES=[
+      { answer:"Go",    tail:" straight on." },
+      { answer:"Turn",  tail:" left at the bank." },
+      { answer:"Cross", tail:" the bridge." },
+      { answer:"Take",  tail:" the number 12 bus." }
+    ];
+    var CHIP_WORDS=["Turn","Take","Go","Cross"];
+    var bank=document.getElementById("cmdBank"), linesEl=document.getElementById("cmdLines");
+    var scoreEl=document.getElementById("cmdScore");
+    var selected=null, checked=false;
+
+    CHIP_WORDS.forEach(function(w){
+      var c=document.createElement("button"); c.className="chip"; c.type="button"; c.textContent=w; c.dataset.word=w;
+      c.addEventListener("click", function(){
+        if(c.classList.contains("used"))return;
+        if(selected===c){c.classList.remove("sel");selected=null;return;}
+        if(selected)selected.classList.remove("sel");
+        selected=c; c.classList.add("sel");
+      });
+      bank.appendChild(c);
+    });
+    LINES.forEach(function(line){
+      var q=document.createElement("div"); q.className="qline";
+      var blank=document.createElement("span"); blank.className="blank"; blank.dataset.answer=line.answer;
+      blank.addEventListener("click", function(){
+        if(blank.dataset.val){
+          var used=bank.querySelector('.chip.used[data-word="'+blank.dataset.val+'"]'); if(used)used.classList.remove("used");
+          blank.textContent=""; blank.removeAttribute("data-val"); blank.classList.remove("filled","ok","no");
+        } else if(selected){
+          var w=selected.dataset.word; blank.textContent=w; blank.dataset.val=w; blank.classList.add("filled");
+          selected.classList.add("used"); selected.classList.remove("sel"); selected=null;
+        }
+        if(checked){checked=false;scoreEl.style.display="none";}
+      });
+      var tail=document.createElement("span"); tail.textContent=line.tail;
+      q.appendChild(blank); q.appendChild(tail); linesEl.appendChild(q);
+    });
+    document.getElementById("cmdBtn").addEventListener("click", function(){
+      checked=true; var score=0,total=LINES.length;
+      linesEl.querySelectorAll(".blank").forEach(function(b){
+        var ok=(b.dataset.val||"")===b.dataset.answer;
+        b.classList.remove("ok","no"); b.classList.add(ok?"ok":"no"); if(!ok)b.textContent=b.dataset.answer; if(ok)score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+total+".";
+    });
+  })();
+
+  /* ---------- TASK 4: dialogue ordering ---------- */
+  (function(){
+    var CORRECT=[
+      { who:"You",   text:"Excuse me, where's the station?" },
+      { who:"Local", text:"Go straight and turn left." },
+      { who:"You",   text:"Is it far?" },
+      { who:"Local", text:"No, it's next to the bank." }
+    ];
+    CORRECT.forEach(function(l,i){ l.pos=i; });
+    var order=[2,0,3,1].map(function(i){return CORRECT[i];});
+    var linesEl=document.getElementById("dlgLines"), scoreEl=document.getElementById("dlgScore");
+    var checked=false;
+
+    function render(){
+      linesEl.innerHTML="";
+      order.forEach(function(line, idx){
+        var row=document.createElement("div"); row.className="oline";
+        var who=document.createElement("span"); who.className="owho"; who.textContent=line.who;
+        var txt=document.createElement("span"); txt.className="otext"; txt.textContent=line.text;
+        var spk=document.createElement("button"); spk.className="spk"; spk.type="button"; spk.innerHTML="▶"; spk.disabled=!Speech.supported; spk.setAttribute("aria-label","Listen");
+        spk.addEventListener("click", function(){ Speech.say(line.text); });
+        var arrows=document.createElement("div"); arrows.className="arrows";
+        var up=document.createElement("button"); up.className="arrow"; up.type="button"; up.textContent="▲"; up.disabled=(idx===0);
+        var dn=document.createElement("button"); dn.className="arrow"; dn.type="button"; dn.textContent="▼"; dn.disabled=(idx===order.length-1);
+        up.addEventListener("click", function(){ swap(idx,idx-1); });
+        dn.addEventListener("click", function(){ swap(idx,idx+1); });
+        arrows.appendChild(up); arrows.appendChild(dn);
+        row.appendChild(who); row.appendChild(txt); row.appendChild(spk); row.appendChild(arrows);
+        linesEl.appendChild(row);
+      });
+    }
+    function swap(a,b){ var t=order[a];order[a]=order[b];order[b]=t; if(checked){checked=false;scoreEl.style.display="none";} render(); }
+    render();
+
+    document.getElementById("dlgBtn").addEventListener("click", function(){
+      checked=true; var score=0; var rows=linesEl.querySelectorAll(".oline");
+      order.forEach(function(line,idx){ var ok=line.pos===idx; if(ok)score++; rows[idx].classList.remove("ok","no"); rows[idx].classList.add(ok?"ok":"no"); });
+      scoreEl.style.display="block";
+      scoreEl.textContent = score===order.length ? "Perfect — that's the right order!" : (score+" / "+order.length+" lines in the right place.");
+    });
+  })();
+</script>
+</body>
+</html>
